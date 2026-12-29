@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Duelo Eterno | Del Toro Gómez</title>
+<style>
+body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif;text-align:center}
+.wrap{max-width:520px;margin:auto;padding:24px}
+h1{color:#d4af37;letter-spacing:2px}
+.bull{font-size:64px}
+button{background:#d4af37;color:#000;border:0;padding:16px 22px;border-radius:14px;font-size:18px;font-weight:bold;width:100%;margin:8px 0;cursor:pointer}
+.opt{background:#1a1a1a;color:#fff;border:1px solid #d4af37}
+.ok{background:#1e7d32!important;color:#fff}
+.bad{background:#b71c1c!important;color:#fff}
+#timer{font-size:42px;color:#d4af37;font-weight:bold}
+.score{display:flex;justify-content:space-between;font-size:18px}
+.hidden{display:none}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #d4af37;background:#111;color:#fff;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bull">🐂</div>
+<p style="color:#d4af37">DEL TORO GÓMEZ</p>
+<section id="home">
+<h1>EL DUELO ETERNO</h1>
+<p>10 preguntas. 15 segundos cada una.<br>¿Quién sabe más?</p>
+<input id="name" placeholder="Tu nombre de jugador">
+<button onclick="start('Messi')">Soy del 10</button>
+<button onclick="start('Cristiano')">Soy del 7</button>
+</section>
+<section id="game" class="hidden">
+<div class="score"><span id="me">Vos: 0</span><span id="rival">Rival: 0</span></div>
+<div id="timer">15</div>
+<p id="round"></p>
+<h2 id="q"></h2>
+<div id="opts"></div>
+<p id="msg"></p>
+</section>
+<section id="end" class="hidden">
+<h1 id="result"></h1>
+<p id="final"></p>
+<button onclick="share()">Desafiar por WhatsApp</button>
+<button onclick="location.reload()">Revancha</button>
+</section>
+</div>
+<script>
+const BANK=[
+["¿Quién es el máximo goleador histórico de los Clásicos?",["Cristiano","Messi","Di Stéfano","Benzema"],1],
+["¿En cuántos Mundiales distintos marcó Cristiano?",["3","4","5","6"],2],
+["¿Qué selección eliminó a Portugal en 2018?",["Francia","Uruguay","España","Argentina"],1],
+["¿Cuántos goles hizo Messi en 2012?",["73","85","91","100"],2],
+["¿Contra quién hizo Cristiano su chilena en 2018?",["Barcelona","Atlético","Bayern","Juventus"],3],
+["¿En qué año ganó Messi su primer Balón de Oro?",["2007","2008","2009","2010"],2],
+["¿Cuántas Champions ganó Cristiano?",["4","5","6","7"],1],
+["¿A quién le marcó Messi en su debut mundialista 2006?",["Serbia y Montenegro","Costa de Marfil","Países Bajos","México"],0],
+["¿Qué ganó Portugal en 2016?",["Mundial","Eurocopa","Nations League","Olímpicos"],1],
+["¿Quién tiene más goles oficiales en la historia?",["Messi","Cristiano","Pelé","Romário"],1],
+["¿Cuántos Mundiales ganó Messi?",["0","1","2","3"],1],
+["¿En qué club debutó Cristiano como profesional?",["Manchester United","Real Madrid","Sporting CP","Juventus"],2],
+["¿Cuántos Balones de Oro tiene Messi?",["6","7","8","9"],2],
+["¿Cuántos Balones de Oro tiene Cristiano?",["4","5","6","7"],1],
+["¿Contra quién fue la final del Mundial 2022?",["Croacia","Francia","Países Bajos","Inglaterra"],1],
+["¿En qué año se fue Cristiano del Real Madrid?",["2016","2017","2018","2019"],2],
+["¿Qué número usó Messi al debutar en Barcelona?",["10","19","30","7"],2],
+["¿De qué isla es Cristiano?",["Azores","Madeira","Canarias","Mallorca"],1],
+["¿Cuántas Copas América ganó Messi?",["1","2","3","0"],1],
+["¿Quién ganó la Eurocopa 2016?",["Francia","Alemania","Portugal","España"],2]
+];
+let qs=[],i=0,score=0,rival=0,time=15,int=null,team="",player="Jugador",locked=false;
+const $=id=>document.getElementById(id);
+function start(t){team=t;player=$("name").value||"Jugador";
+qs=[...BANK].sort(()=>Math.random()-.5).slice(0,10);
+$("home").classList.add("hidden");$("game").classList.remove("hidden");show();}
+function show(){locked=false;time=15;$("msg").textContent="";
+$("round").textContent="Pregunta "+(i+1)+" de 10 | Bando: "+team;
+$("q").textContent=qs[i][0];$("opts").innerHTML="";
+qs[i][1].forEach((o,n)=>{let b=document.createElement("button");
+b.className="opt";b.textContent="ABCD"[n]+") "+o;b.onclick=()=>answer(n,b);
+$("opts").appendChild(b);});
+clearInterval(int);$("timer").textContent=time;
+int=setInterval(()=>{time--;$("timer").textContent=time;
+if(time<=0)answer(-1,null);},1000);}
+function answer(n,btn){if(locked)return;locked=true;clearInterval(int);
+let correct=qs[i][2],buttons=[...$("opts").children];
+buttons[correct].classList.add("ok");
+if(n===correct){let pts=100+Math.round(time/15*50);score+=pts;
+$("msg").textContent="¡Correcto! +"+pts;}
+else{if(btn)btn.classList.add("bad");
+$("msg").textContent=n<0?"¡Tiempo!":"Incorrecto.";}
+if(Math.random()<0.55)rival+=100+Math.floor(Math.random()*40);
+$("me").textContent="Vos: "+score;$("rival").textContent="Rival: "+rival;
+setTimeout(()=>{i++;i<10?show():finish();},1800);}
+function finish(){$("game").classList.add("hidden");
+$("end").classList.remove("hidden");
+$("result").textContent=score>rival?"🏆 ¡GANASTE!":score===rival?"🤝 EMPATE":"Perdiste esta vez";
+$("final").textContent=player+" ("+team+") "+score+" - "+rival+" Rival";}
+function share(){let txt="Te desafío en El Duelo Eterno. Hice "+score+
+" puntos como "+team+". ¿Podés superarme?";
+window.open("https://wa.me/?text="+encodeURIComponent(txt));}
+</script>
+</body>
+</html>
