@@ -10,11 +10,13 @@ button{background:#d4af37;color:#000;border:0;padding:16px 28px;font-size:20px;f
 #q{font-size:24px;margin:25px 5px}
 #info{color:#d4af37;font-size:20px}
 a{color:#25D366;font-size:22px;font-weight:bold}
+input{padding:14px;font-size:20px;border-radius:12px;border:2px solid #d4af37;background:#1c1c1c;color:#fff;text-align:center;width:85%;max-width:380px}
 </style></head><body>
 <div id="home">
 <img src="IMG-20261229-WA4998.jpg" style="width:200px;border-radius:20px">
 <h1>EL DUELO ETERNO</h1>
 <p id="reto"></p>
+<input id="nombre" placeholder="Tu nombre">
 <button onclick="start()">⚔️ JUGAR DUELO</button>
 </div>
 <div id="game" style="display:none">
@@ -81,7 +83,7 @@ const BANK=[
 ];
 const P=new URLSearchParams(location.search);
 let qs=[],i=0,score=0,t=15,timer;
-if(P.get("s"))document.getElementById("reto").innerText="⚔️ Te desafiaron: hicieron "+P.get("s")+" puntos con estas mismas 5 preguntas. ¿Los superás?";
+if(P.get("s"))document.getElementById("reto").innerText="⚔️ "+(P.get("n")||"Alguien")+" te desafió: hizo "+P.get("s")+" puntos con estas mismas 5 preguntas. ¿Lo superás?";
 function start(){
  if(P.get("q"))qs=P.get("q").split(",").map(Number);
  else{let a=[...BANK.keys()].sort(()=>Math.random()-.5);qs=a.slice(0,5);}
@@ -111,8 +113,8 @@ function finish(){
  game.style.display="none";end.style.display="block";
  final.innerText="⭐ "+score+" PUNTOS";
  let s=P.get("s");
- if(s)comp.innerText=score>+s?"🏆 ¡GANASTE EL DUELO! El otro hizo "+s:score==+s?"🤝 EMPATE con "+s:"💀 Perdiste. El otro hizo "+s;
- let link=location.origin+location.pathname+"?q="+qs.join(",")+"&s="+score;
- wa.href="https://wa.me/?text="+encodeURIComponent("⚔️ Te desafío al DUELO ETERNO. Hice "+score+" puntos, jugá las mismas 5 preguntas: "+link);
+ if(s)comp.innerText=score>+s?"🏆 ¡GANASTE EL DUELO! "+(P.get("n")||"El otro")+" hizo "+s:score==+s?"🤝 EMPATE con "+s:"💀 Perdiste. "+(P.get("n")||"El otro")+" hizo "+s;
+ let link=location.origin+location.pathname+"?q="+qs.join(",")+"&s="+score+"&n="+encodeURIComponent(nombre.value||"Alguien");
+ wa.href="https://wa.me/?text="+encodeURIComponent("⚔️ Soy "+(nombre.value||"Alguien")+" y te desafío al DUELO ETERNO. Hice "+score+" puntos, jugá las mismas 5 preguntas: "+link);
 }
 </script></body></html>
