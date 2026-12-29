@@ -80,45 +80,51 @@ const BANK=[
 ["¿Cuántos minutos dura un partido sin alargue?",["80","90","100","120"],1],
 ["¿Cuántos jugadores por equipo en cancha?",["9","10","11","12"],2],
 ["¿De qué color es la tarjeta de expulsión?",["Amarilla","Azul","Roja","Verde"],2],
-["¿Cada cuántos años se juega el Mundial?",["2","3","4","5"],2],
-["¿Quién ganó la Copa América 2024?",["Colombia","Argentina","Uruguay","Brasil"],1],
-["¿En qué país se jugó el Mundial 2022?",["Rusia","Qatar","Brasil","Sudáfrica"],1],
-["¿Quién ganó la Champions 2024?",["Dortmund","Real Madrid","Bayern","PSG"],1],
-["¿Quién ganó la Champions 2023?",["Inter","Manchester City","Real Madrid","Milan"],1],
-["¿De qué país es Haaland?",["Suecia","Dinamarca","Noruega","Finlandia"],2],
-["¿De qué país es Mbappé?",["Bélgica","Francia","Camerún","España"],1],
-["¿En qué club juega Haaland?",["Liverpool","Arsenal","Manchester City","Chelsea"],2],
-["¿Quién ganó el Balón de Oro 2023?",["Haaland","Mbappé","Messi","De Bruyne"],2],
-["¿Quién ganó el Balón de Oro 2022?",["Benzema","Messi","Lewandowski","Mané"],0],
-["¿Cuántos Mundiales ganó Uruguay?",["1","2","3","4"],1],
-["¿En qué año ganó Uruguay su primer Mundial?",["1928","1930","1934","1950"],1],
-["¿Contra quién fue el Maracanazo de 1950?",["Argentina","Brasil","Italia","España"],1],
-["¿Qué club uruguayo tiene más Libertadores?",["Nacional","Peñarol","Danubio","Defensor"],1],
-["¿Cuántas Libertadores ganó Peñarol?",["3","4","5","6"],2],
-["¿Cuántas Libertadores ganó Nacional?",["2","3","4","5"],1],
-["¿Quién es el goleador histórico de Uruguay?",["Forlán","Cavani","Suárez","Francescoli"],2],
-["¿En qué club juega Luis Suárez desde 2024?",["Nacional","Grêmio","Inter Miami","Ajax"],2],
-["¿Quién ganó el Mundial 2006?",["Francia","Italia","Alemania","Brasil"],1],
-["¿Quién ganó el Mundial 2002?",["Alemania","Brasil","Turquía","Corea"],1],
-["¿Quién hizo el gol del siglo en 1986?",["Pelé","Maradona","Platini","Lineker"],1],
-["¿Contra quién fue la Mano de Dios?",["Brasil","Inglaterra","Alemania","Bélgica"],1],
-["¿Cuántos goles hizo Pelé en Mundiales?",["10","12","14","16"],1],
-["¿Qué selección ganó la Eurocopa 2024?",["Inglaterra","España","Francia","Alemania"],1],
-["¿Quién ganó la Libertadores 2023?",["Boca","Fluminense","Palmeiras","River"],1],
-["¿Quién ganó la Libertadores 2024?",["Botafogo","Atlético Mineiro","River","Peñarol"],0],
-["¿En qué ciudad está el estadio Centenario?",["Buenos Aires","Montevideo","Santiago","Lima"],1],
-["¿Qué número usa Neymar clásicamente?",["7","9","10","11"],2],
-["¿De qué país es Lewandowski?",["Polonia","Alemania","Croacia","Serbia"],0],
-["¿Quién fue el arquero de Argentina en 2022?",["Armani","Rulli","Dibu Martínez","Musso"],2],
-["¿Quién hizo el gol de Argentina en la final de Copa América 2021?",["Messi","Di María","Lautaro","De Paul"],1],
-["¿En qué club juega Vinícius Júnior?",["Barcelona","Real Madrid","PSG","Liverpool"],1],
-["¿De qué país es Vinícius?",["Portugal","Brasil","Angola","España"],1],
-["¿Quién ganó la Premier League 2024?",["Arsenal","Liverpool","Manchester City","Chelsea"],2],
-["¿Qué club es conocido como los Diablos Rojos?",["Liverpool","Manchester United","Arsenal","Milan"],1],
-["¿Qué club es conocido como la Vecchia Signora?",["Inter","Milan","Juventus","Roma"],2],
-["¿En qué país se juega la Bundesliga?",["Austria","Alemania","Suiza","Países Bajos"],1],
-["¿Cuántas Champions ganó el Real Madrid hasta 2024?",["13","14","15","16"],2],
-["¿Quién es el técnico que ganó 3 Champions seguidas con el Madrid?",["Ancelotti","Zidane","Mourinho","Del Bosque"],1],
-["¿En qué año debutó Cristiano en la selección?",["2001","2002","2003","2004"],2],
-["¿En qué año debutó Messi en la selección?",["2004","2005","2006","2007"],1],
-["
+["¿Cada cuántos años se juega el Mundial?",["2","3","4","5"],2]
+];
+const P=new URLSearchParams(location.search);
+let qs=[],i=0,score=0,t=15,timer,lock=false;
+if(P.get("s"))document.getElementById("reto").innerText="⚔️ "+(P.get("n")||"Alguien")+" te desafió: hizo "+P.get("s")+" puntos. ¿Lo superás?";
+function start(){
+ if(P.get("q"))qs=P.get("q").split(",").map(Number);
+ else{let a=[...BANK.keys()].sort(()=>Math.random()-.5);qs=a.slice(0,5);}
+ i=0;score=0;
+ home.style.display="none";game.style.display="block";show();
+}
+function show(){
+ if(i>=5)return finish();
+ lock=false;t=15;let item=BANK[qs[i]];
+ q.innerText=item[0];opts.innerHTML="";
+ item[1].forEach((o,n)=>{
+  let b=document.createElement("button");b.className="opt";b.innerText=o;
+  b.onclick=()=>answer(n,b);opts.appendChild(b);
+ });
+ clearInterval(timer);tick();timer=setInterval(tick,1000);
+}
+function tick(){
+ info.innerText="Pregunta "+(i+1)+"/5 · ⏱️ "+t+" · ⭐ "+score;
+ if(t--<=0&&!lock)answer(-1,null);
+}
+function answer(n,btn){
+ if(lock)return;lock=true;clearInterval(timer);
+ let ok=BANK[qs[i]][2],bs=opts.children;
+ bs[ok].style.background="#2e7d32";bs[ok].style.color="#fff";
+ if(n===ok)score+=100+t*10;
+ else if(btn){btn.style.background="#c62828";btn.style.color="#fff";}
+ setTimeout(()=>{i++;show();},1100);
+}
+function finish(){
+ game.style.display="none";end.style.display="block";
+ final.innerText="⭐ "+score+" PUNTOS";
+ let s=P.get("s"),yo=nombre.value||"Alguien";
+ if(s)comp.innerText=score>+s?"🏆 ¡GANASTE! "+(P.get("n")||"El otro")+" hizo "+s:score==+s?"🤝 EMPATE":"💀 Perdiste. "+(P.get("n")||"El otro")+" hizo "+s;
+ let link=location.origin+location.pathname+"?q="+qs.join(",")+"&s="+score+"&n="+encodeURIComponent(yo);
+ wa.href="https://wa.me/?text="+encodeURIComponent("⚔️ Soy "+yo+" y te desafío al DUELO ETERNO. Hice "+score+" puntos: "+link);
+ if(s){
+  rev.style.display="block";
+  let a=[...BANK.keys()].sort(()=>Math.random()-.5).slice(0,5);
+  let link2=location.origin+location.pathname+"?q="+a.join(",")+"&s="+score+"&n="+encodeURIComponent(yo);
+  rev.href="https://wa.me/?text="+encodeURIComponent("🔥 REVANCHA. Soy "+yo+", hice "+score+" puntos con 5 preguntas nuevas: "+link2);
+ }
+}
+</script></body></html>
