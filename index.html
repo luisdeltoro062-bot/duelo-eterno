@@ -361,37 +361,4 @@ BANK.push(...`¿Quién tiene más seguidores en Instagram en el mundo?|Messi|Cri
 ¿Quién es considerado el rey del fútbol con 3 Mundiales?|Maradona|Pelé|Messi|Cristiano|1
 ¿Qué récord de Pelé superó Messi en el Barcelona?|Goles en un club|Mundiales|Balones de Oro|Asistencias|0
 ¿Qué récord histórico superó Cristiano en selecciones?|El
-<script>
-var bando="";
-var caja=document.createElement("div");
-var titulo=document.createElement("p");
-titulo.innerText="ELEGI TU BANDO";
-titulo.style.color="#d4af37";
-titulo.style.fontSize="22px";
-caja.appendChild(titulo);
-var bM=document.createElement("button");
-bM.innerText="TEAM MESSI";
-var bC=document.createElement("button");
-bC.innerText="TEAM CRISTIANO";
-bM.onclick=function(){bando="Messi";bM.style.background="#75aadb";bC.style.background="#d4af37";bC.style.color="#000";};
-bC.onclick=function(){bando="Cristiano";bC.style.background="#c62828";bC.style.color="#fff";bM.style.background="#d4af37";};
-caja.appendChild(bM);
-caja.appendChild(bC);
-var homeEl=document.getElementById("home");
-var nombreEl=document.getElementById("nombre");
-homeEl.insertBefore(caja,nombreEl);
-if(P.get("b")){document.getElementById("reto").innerText+=" Es del Team "+P.get("b")+".";}
-var startViejo=start;
-window.start=function(){
- if(!bando){alert("Primero elegi tu bando: Messi o Cristiano");return;}
- startViejo();
-};
-var finishViejo=finish;
-window.finish=function(){
- finishViejo();
- document.getElementById("final").innerText+=" - TEAM "+bando.toUpperCase();
- var yo=nombreEl.value||"Alguien";
- var link=location.origin+location.pathname+"?q="+qs.join(",")+"&s="+score+"&n="+encodeURIComponent(yo)+"&b="+bando;
- document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("Soy "+yo+", del Team "+bando+", y te desafio al DUELO ETERNO, Messi vs Cristiano. Hice "+score+" puntos: "+link);
-};
-</script>
+
