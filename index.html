@@ -445,3 +445,17 @@ window.finish=function(){
  }
 };
 </script>
+<script>
+let exp=document.createElement("p");
+exp.style.cssText="font-size:20px;color:#d4af37;min-height:50px";
+game.appendChild(exp);
+window.answer=function(n,btn){
+ if(lock)return;lock=true;clearInterval(timer);
+ let item=BANK[qs[i]],ok=+item[5],bs=opts.children;
+ bs[ok].style.background="#2e7d32";bs[ok].style.color="#fff";
+ if(n===ok)score+=100+t*10;
+ else if(btn){btn.style.background="#c62828";btn.style.color="#fff";}
+ exp.innerText=(n===ok?"✅ ¡Correcto! ":"❌ ")+(item[6]||"La correcta era: "+item[ok+1]);
+ setTimeout(()=>{exp.innerText="";i++;show();},2600);
+};
+</script>
