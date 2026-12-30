@@ -421,3 +421,13 @@ window.finish=function(){
  document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("Soy "+yo+", del Team "+bando+", y te desafio al DUELO ETERNO, Messi vs Cristiano. Hice "+score+" puntos: "+link);
 };
 </script>
+<script>
+var startAnterior=start;
+window.start=function(){
+ if(!document.getElementById("nombre").value.trim()){
+  alert("Escribi tu nombre antes de jugar");
+  return;
+ }
+ startAnterior();
+};
+</script>
