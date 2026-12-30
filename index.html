@@ -361,3 +361,40 @@ BANK.push(...`¿Quién tiene más seguidores en Instagram en el mundo?|Messi|Cri
 ¿Quién es considerado el rey del fútbol con 3 Mundiales?|Maradona|Pelé|Messi|Cristiano|1
 ¿Qué récord de Pelé superó Messi en el Barcelona?|Goles en un club|Mundiales|Balones de Oro|Asistencias|0
 ¿Qué récord histórico superó Cristiano en selecciones?|El
+<script>
+let bando="";
+let caja=document.createElement("div");
+caja.innerHTML="<p style='font-size:22px;color:#d4af37'>ELEGÍ TU BANDO</p>";
+let bM=document.createElement("button");
+bM.innerText="🐐 TEAM MESSI";
+let bC=document.createElement("button");
+bC.innerText="⚡ TEAM CRISTIANO";
+function marcar(){
+ bM.style.background=bando=="Messi"?"#75aadb":"#d4af37";
+ bC.style.background=bando=="Cristiano"?"#c62828":"#d4af37";
+ bC.style.color=bando=="Cristiano"?"#fff":"#000";
+}
+bM.onclick=()=>{bando="Messi";marcar();};
+bC.onclick=()=>{bando="Cristiano";marcar();};
+caja.appendChild(bM);caja.appendChild(bC);
+home.insertBefore(caja,nombre);
+if(P.get("b"))reto.innerText+=" Es del Team "+P.get("b")+".";
+let startViejo=start;
+start=function(){
+ if(!bando){alert("Primero elegí tu bando: Messi o Cristiano");return;}
+ startViejo();
+};
+let finishViejo=finish;
+finish=function(){
+ finishViejo();
+ final.innerText+="\n"+(bando=="Messi"?"🐐 TEAM MESSI":"⚡ TEAM CRISTIANO");
+ let yo=nombre.value||"Alguien";
+ let link=location.origin+location.pathname+"?q="+qs.join(",")+"&s="+score+"&n="+encodeURIComponent(yo)+"&b="+bando;
+ wa.href="https://wa.me/?text="+encodeURIComponent("⚔️ Soy "+yo+", del Team "+bando+", y te desafío al DUELO ETERNO, Messi vs Cristiano. Hice "+score+" puntos: "+link);
+ if(P.get("s")){
+  let a=[...BANK.keys()].sort(()=>Math.random()-.5).slice(0,5);
+  let link2=location.origin+location.pathname+"?q="+a.join(",")+"&s="+score+"&n="+encodeURIComponent(yo)+"&b="+bando;
+  rev.href="https://wa.me/?text="+encodeURIComponent("🔥 REVANCHA. Soy "+yo+", del Team "+bando+", hice "+score+" puntos con 5 preguntas nuevas: "+link2);
+ }
+};
+</script>
