@@ -431,3 +431,17 @@ window.start=function(){
  startAnterior();
 };
 </script>
+<script>
+var finishAnterior=finish;
+window.finish=function(){
+ finishAnterior();
+ var yo=document.getElementById("nombre").value||"Alguien";
+ if(P.get("s")){
+  var a=[...BANK.keys()].sort(()=>Math.random()-.5).slice(0,5);
+  var link=location.origin+location.pathname+"?q="+a.join(",")+"&s="+score+"&n="+encodeURIComponent(yo)+"&b="+bando;
+  var revEl=document.getElementById("rev");
+  revEl.style.display="block";
+  revEl.href="https://wa.me/?text="+encodeURIComponent("REVANCHA. Soy "+yo+", del Team "+bando+", hice "+score+" puntos con 5 preguntas nuevas: "+link);
+ }
+};
+</script>
